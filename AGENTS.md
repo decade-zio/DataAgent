@@ -38,3 +38,9 @@
 - **PO** classes must extend `io.github.malonetalk.model.po.BasePo`, which provides the shared audit fields (creator/updater and timestamps, logical delete).
 - **VO** classes must implement the `io.github.malonetalk.model.vo.BaseVo` marker interface. Controllers must return the `BaseVo` implementation directly instead of wrapping it in the deprecated `io.github.malonetalk.common.Result`; uniform wrapping is handled by `BaseVoResponseAdvice`.
 - **Mapper** interfaces must extend `io.github.malonetalk.mapper.AuditableMapper<T>` (which in turn extends MyBatis-Plus `BaseMapper<T>`) and use MyBatis-Plus APIs. Do not create a mapper XML file unless a method genuinely requires complex SQL.
+
+## data-agent-cli Modification Rules
+
+**Do not modify the `data-agent-cli` source code unless necessary**, because merging updates to that folder into `main` triggers a pipeline that publishes a dev package to npmjs.
+
+If you do need to modify the CLI source code and are sure this change requires a release package, update the CLI version number. The current version format is `1.x.y`: increment `y` for minor changes and `x` for major changes. If you judge that this change is unlikely to warrant a release package (i.e., you must modify the CLI source code but a release is genuinely not needed), you may leave the version number unchanged.

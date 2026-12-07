@@ -1,0 +1,29 @@
+name: Greet First-Time Contributors
+
+# pull_request_target runs in the base-branch context with a write token, so it
+# always runs for fork PRs (no maintainer approval) and can post the comment.
+# Do NOT check out or run head-branch code here.
+on:
+  pull_request_target:
+    types:
+      - opened
+
+# Commenting on a pull request goes through the issues API but requires the
+# `pull-requests` write permission; `issues` write alone returns 403.
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  greeting:
+    name: Greet First-Time Contributors
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/first-interaction@v3
+        with:
+          # The action requires both inputs, but only pull requests are wired in
+          # `on`, so issue_message is never posted.
+          issue_message: |
+            Thank you for your first issue! We will get back to you as soon as possible.
+          pr_message: |
+            Thank you for your contribution! We will review your request as soon as possible. Please review the code yourself using ponytail https://github.com/DietrichGebert/ponytail.
